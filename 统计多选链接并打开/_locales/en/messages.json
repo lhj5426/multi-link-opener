@@ -1,0 +1,6 @@
+﻿{
+  "extDesc": {"message": "可统计单选或多选链接的数量并批量打开"},
+  "actionTitle": {"message": "统计多选链接并打开"},
+  "usage":   {"message": "左键点击链接单选切换 (Ctrl+左键画框多选, 右键退出扩展).<br/>按 <strong>Tab</strong> 在新标签打开选定的链接, <strong>Shift+Tab</strong> 在新窗口中打开"},
+  "shortcut_empty": {"message": "<Not Set>"}
+}

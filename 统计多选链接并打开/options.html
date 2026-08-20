@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>统计多选链接并打开 - 选项</title>
+    <link rel="stylesheet" type="text/css" href="res/admin-page.css">
+    <script type="text/javascript" src="/js/options.js"></script>
+  </head>
+  <body>
+    <div class="header">
+      <img class="logo" src="res/icon128.png">
+      <span class="name">统计多选链接并打开</span>
+      <span class="version">v2.0</span>
+    </div>
+    <h1>外观设置</h1>
+    <form id="cfg_form">
+      <label>选中边框颜色:<input type="color" name="sel_border"></label>
+      <label>选中边框宽度(px):<input type="number" name="sel_border_width" min="0" max="40" step="1"></label>
+      <label>序号圈颜色:<input type="color" name="marker_bg"></label>
+      <label>序号字颜色:<input type="color" name="marker_text"></label>
+      <label>序号圈描边颜色:<input type="color" name="marker_stroke"></label>
+      <label>序号圈描边宽度(px):<input type="number" name="marker_stroke_width" min="0" max="20" step="1"></label>
+      <label>拖拽矩形边框颜色:<input type="color" name="rect_border"></label>
+      <label>拖拽矩形边框宽度(px):<input type="number" name="rect_border_width" min="0" max="20" step="1"></label>
+      <fieldset style="margin-top:18px;border:1px solid #ccc;padding:10px">
+        <legend>域名白名单</legend>
+        <p style="margin:0 0 8px;color:#666;font-size:13px">按域名分别设置白名单。当前网页域名<b>命中某条规则</b>时，只有链接地址<b>符合白名单</b>的链接才能被选中，其余一律不可选；<b>未命中任何规则则与平时一样全部可选</b>。一个域名对应一组匹配式（每行一个，或用逗号分隔）。每行支持三种写法：</p>
+        <ul style="margin:0 0 8px;color:#666;font-size:13px;padding-left:20px">
+          <li><b>纯文本</b>：子串匹配，如 <code>exhentai.org/g/</code></li>
+          <li><b>通配符</b>：<code>*</code> 任意串、<code>?</code> 单字符，如 <code>https://exhentai.org/g/*</code></li>
+          <li><b>正则</b>：用 <code>/</code> 包裹、可带标志，如 <code>/^https:\/\/exhentai\.org\/g\//</code></li>
+        </ul>
+        <div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:8px">
+          <label style="flex:1;display:block">域名:<input type="text" id="wl_domain" placeholder="如 exhentai.org 或 *.baidu.com" style="width:100%;box-sizing:border-box;margin-top:4px"></label>
+          <button type="button" id="wl_add">添加域名</button>
+        </div>
+        <ul id="wl_list" style="list-style:none;padding:0;margin:0"></ul>
+      </fieldset>
+    </form>
+    <div class="footer">
+      自定义修改版 · 配置自动保存到本地
+    </div>
+  </body>
+</html>
