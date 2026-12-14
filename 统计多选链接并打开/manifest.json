@@ -2,7 +2,7 @@
   "manifest_version": 3,
 
   "name": "统计多选链接并打开",
-  "version": "2.0",
+  "version": "2.1",
 
   "description": "__MSG_extDesc__",
   "icons": {

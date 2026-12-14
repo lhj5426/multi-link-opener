@@ -7,7 +7,8 @@
     {name:"marker_stroke",       key:"usd_marker_stroke",       def:"#000000"},
     {name:"marker_stroke_width", key:"usd_marker_stroke_width", def:"2"},
     {name:"rect_border",         key:"usd_rect_border",         def:"#00ffff"},
-    {name:"rect_border_width",   key:"usd_rect_border_width",   def:"2"}
+    {name:"rect_border_width",   key:"usd_rect_border_width",   def:"2"},
+    {name:"batch_size",          key:"usd_batch_size",          def:"3"}
   ];
   var WL_KEY="usd_whitelist";
   document.addEventListener("DOMContentLoaded",function(){
@@ -39,8 +40,22 @@
         }
       });
     });
+    initBatchToggle(form);
     initWhitelist();
   });
+
+  function initBatchToggle(form){
+    var chk=form["batch_enable"],num=form["batch_size"];
+    if(!chk)return;
+    chrome.storage.sync.get({usd_batch_enable:"1"},function(v){
+      chk.checked=!(v.usd_batch_enable==="0"||v.usd_batch_enable===!1);
+      if(num)num.disabled=!chk.checked;
+      chk.addEventListener("change",function(){
+        chrome.storage.sync.set({usd_batch_enable:chk.checked?"1":"0"});
+        if(num)num.disabled=!chk.checked;
+      });
+    });
+  }
 
   function loadWL(cb){
     chrome.storage.sync.get({usd_whitelist:"{}"},function(v){
