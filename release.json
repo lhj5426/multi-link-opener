@@ -1,5 +1,0 @@
-{
-	"js": ["js/*"],
-	"css": ["overlay.css"],
-	"exclude": ["scripts/", "tools/"]
-}
